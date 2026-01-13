@@ -1,0 +1,27 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h6><a href="/generalsettings">General Settings</a> @RenderSection("Title", required: false)</h6>
+
+<div class="row">
+    <div class="col-sm-3">
+        <div class="list-group">
+            <a href="/Currency" class="list-group-item ">Currency</a>
+            <a href="/Tax" class="list-group-item">Tax</a>
+            <a href="/Article" class="list-group-item">Article</a>
+            <a href="#" class="list-group-item">Artribute</a>
+            <a href="#" class="list-group-item">Contact</a>
+            <a href="#" class="list-group-item">Period</a>
+            <a href="#" class="list-group-item">Cost Center</a>
+            <a href="#" class="list-group-item">Project Center</a>
+            <a href="#" class="list-group-item">Altenative Code</a>
+
+        </div>
+    </div>
+    <div class="col-sm-9">
+
+        @RenderBody()
+    </div>
+</div>
+@section Scripts{
+    @RenderSection("Scripts", required: false)}

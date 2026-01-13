@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BMP</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/css/fabric.css" rel="stylesheet" />
+  
+
+    <script src="~/js/ej2.min.js"></script>
+    <style>
+    </style>
+
+</head>
+<body>
+
+    <nav class="navbar navbar-dark   navbar-expand-md" style="background-color:#467ea3;">
+        <a class="navbar-brand" href="/">BMP</a>
+
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="navbar" class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto nav-mega">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                        General
+                    </a>
+                    <ul class="dropdown-menu mega-menu">
+                        <li>
+                            <div class="row">
+                                <div class="col-sm-3">
+
+                                    <ul>
+                                        <li class="nav-main"><h5>Settings</h5></li>
+                                        <li class="nav-main"><hr /></li>
+                                        <li class="nav-main"><a href="#">Default</a></li>
+                                        <li class="nav-main"><a href="/generalsettings">General Setings</a></li>
+                                        <li class="nav-main"><a href="#">POS Setings</a></li>
+                                        <li class="nav-main"><a href="#">Inventory Setings</a></li>
+                                        <li class="nav-main"><a href="#">Asset Setings</a></li>
+                                        <li class="nav-main"><a href="#">Customer</a></li>
+                                        <li class="nav-main"><a href="#">Supplier</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-3">
+
+                                    <ul>
+                                        <li class="nav-main"><h5>Tools</h5></li>
+                                        <li class="nav-main"><hr /></li>
+                                        <li class="nav-main"><a href="#">Database Manager</a></li>
+                                        <li class="nav-main"><a href="#">User Manager</a></li>
+                                        <li class="nav-main"><a href="#">Card Manager</a></li>
+
+                                    </ul>
+                                </div>
+                                <div class="col-sm-3">
+
+                                    <ul>
+                                        <li class="nav-main"><h5>Help</h5></li>
+                                        <li class="nav-main"><hr /></li>
+                                        <li class="nav-main"><a href="#">About</a></li>
+                                        <li class="nav-main"><a href="#">User Manual</a></li>
+                                        <li class="nav-main"><a href="#">License</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+                        Sales
+                    </a>
+                    <ul class="dropdown-menu mega-menu">
+                        <li>
+                            <div class="row">
+                                <div class="col-sm-3">
+
+                                    <ul>
+                                        <li class="nav-main"><h5>Transaction</h5></li>
+                                        <li class="nav-main"><hr /></li>
+                                        <li class="nav-main"><a href="#">POS</a></li>
+                                        <li class="nav-main"><a href="#">New Till</a></li>
+                                        <li class="nav-main"><a href="#">Daily Sales</a></li>
+                                        <li class="nav-main"><a href="#">POS Order</a></li>
+                                        <li class="nav-main"><a href="#">Cutomer Order</a></li>
+                                        <li class="nav-main"><a href="#">Supplier Order</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-3">
+
+                                    <ul>
+                                        <li class="nav-main"><h5>Tools</h5></li>
+                                        <li class="nav-main"><hr /></li>
+                                        <li class="nav-main"><a href="#">POS Cash Out</a></li>
+                                        <li class="nav-main"><a href="#">POS Varience Payment</a></li>
+                                        <li class="nav-main"><a href="#">Card Manager</a></li>
+
+                                    </ul>
+                                </div>
+                                <div class="col-sm-3">
+
+                                    <ul>
+                                        <li class="nav-main"><h5>Help</h5></li>
+                                        <li class="nav-main"><hr /></li>
+                                        <li class="nav-main"><a href="#">About</a></li>
+                                        <li class="nav-main"><a href="#">User Manual</a></li>
+                                        <li class="nav-main"><a href="#">License</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#" class="nav-link">Inventory</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Account</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Asset</a></li>
+
+
+            </ul>
+        </div>
+    </nav>
+
+
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2021 - Biashara Premier
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <ejs-scripts></ejs-scripts>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

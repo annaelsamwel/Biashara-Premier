@@ -1,0 +1,68 @@
+﻿@using Syncfusion.EJ2
+@{
+    ViewData["Title"] = "Article";
+    Layout = "~/Views/Shared/_GeneralSettings.cshtml";
+}
+
+@section Title {/Article}
+
+<div class="control-section">
+    @{ 
+        var DropDownList = new Syncfusion.EJ2.DropDowns.DropDownList() { DataSource = ViewBag.CategorySource, Query = "new ej.data.Query()",  Fields = new Syncfusion.EJ2.DropDowns.DropDownListFieldSettings() { Value = "attrId", Text = "AttrDescription" } };
+    }
+    <ejs-grid id="Grid" allowExcelExport="true" allowPdfExport="true"  allowSorting="true" dataSource="ViewBag.DataSource" allowPaging="true" toolbar="@(new List<string>() {"Search","Add", "Edit","ExcelExport", "PdfExport", "CsvExport" })" gridLines="Both" actionBegin="actionBegin" >
+        <e-grid-editSettings allowAdding="true" allowEditing="true" mode="Dialog"></e-grid-editSettings>
+        <e-grid-pagesettings pageCount="5" pageSize="20"></e-grid-pagesettings>
+        <e-grid-columns>
+            <e-grid-column field="ID" isPrimaryKey="true" headerText="ID" visible="false" textAlign="Right"></e-grid-column>
+            <e-grid-column field="Code"  headerText="Code" AllowEditing="false" textAlign="Right"></e-grid-column>
+            <e-grid-column field="Description" headerText="Description" ></e-grid-column>
+            <e-grid-column field="CategoryID" headerText="Category" editType="dropdownedit"  edit="new {@params = DropDownList }" ></e-grid-column>
+            <e-grid-column field="Cost" headerText="Cost"></e-grid-column>
+            <e-grid-column field="Price" headerText="Price"></e-grid-column>
+            <e-grid-column field="SalePrice" headerText="SalePrice"></e-grid-column>
+            <e-grid-column field="UOM" headerText="UOM"></e-grid-column>
+            <e-grid-column field="Tax" headerText="Tax"></e-grid-column>
+            <e-grid-column field="Group" headerText="Group"></e-grid-column>
+        </e-grid-columns>
+    </ejs-grid>
+
+</div>
+@section Scripts{
+    <script>
+
+        function toolbarClick(args) {
+            var gridObj = document.getElementById("Grid").ej2_instances[0];
+            if (args.item.id === 'Grid_pdfexport') {
+                gridObj.pdfExport();
+            }
+            if (args.item.id === 'Grid_excelexport') {
+                gridObj.excelExport();
+            }
+            if (args.item.id === 'Grid_csvexport') {
+                gridObj.csvExport();
+            }
+        }
+    </script>
+
+    <script>
+
+        function rowPositionChange(args) {
+            var grid = document.getElementById("Grid").ej2_instances[0];
+            grid.editSettings.newRowPosition = this.value;
+        }
+
+        function actionBegin(args) {
+            alert("Testing")
+            var grid = document.getElementById("Grid").ej2_instances[0];
+            if (args.requestType === 'save') {
+                if (grid.pageSettings.currentPage !== 1 && grid.editSettings.newRowPosition === 'Top') {
+                    args.index = (grid.pageSettings.currentPage * grid.pageSettings.pageSize) - grid.pageSettings.pageSize;
+                } else if (grid.editSettings.newRowPosition === 'Bottom') {
+                    args.index = (grid.pageSettings.currentPage * grid.pageSettings.pageSize) - 1;
+                }
+            }
+        }
+
+    </script>
+} 

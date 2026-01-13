@@ -1,0 +1,307 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Biashara_Premier.SiteMaster" %>
+<%@ Register Assembly="DevExpress.Web.v19.1, Version=19.1.13.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web" TagPrefix="dx" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Biashara Premier </title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/site.css" rel="stylesheet" />
+    <link href="~/Content/css/all.css" rel="stylesheet" />
+      <link href="~/Content/adminlte.min.css" rel="stylesheet" />
+     <asp:ContentPlaceHolder ID="Headers" runat="server">
+            </asp:ContentPlaceHolder>
+  <style>
+     
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu .dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -1px;
+}
+h5{
+  height:50px;
+  width:100%;
+  background-color:#EEEEEE;
+  padding:5px;
+}
+.btn-lightblue{
+    background-color:#3C8DBC;
+    color:white;
+}
+.btn-lightblue:hover{
+ color:white;
+ background-color:#1876ad;
+}
+
+.dropdown-item:hover{
+    color:white!important;
+    background-color:#1876ad!important;
+}
+.dropdown-item, h5{
+   
+}
+.dvSummary{
+    position:absolute;
+    right:20px;
+    top:50px;
+}
+
+</style> 
+
+</head>
+<body >
+    <form runat="server" autocomplete="off">
+        
+        <nav class="navbar navbar-dark    navbar-expand-md  bg-lightblue  " >
+            <a class="navbar-brand" href="/">Biashara Premier</a>
+
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarNavDropdown" aria-expanded="false" aria-controls="navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+ <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+           
+          
+    <li class="nav-item dropdown">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-desktop"></i>&nbsp;General</a>
+	    <ul class="dropdown-menu">                
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cogs"></i>&nbsp;Settings</a>
+                <ul class="dropdown-menu">
+                <li><a class="dropdown-item text-lightblue" runat="server" href="~/General/Defaults"><i class="fas fa-landmark"></i>&nbsp;Defaults</a></li>
+                <li><a class="dropdown-item text-lightblue" runat="server" href="~/General"><i class="fas fa-tasks"></i>&nbsp;General Settings</a></li>
+                <li ><a class="dropdown-item text-lightblue" href="~/General/POSSettings" runat="server"><i class="fas fa-laptop-house"></i>&nbsp;POS Setings</a></li>
+                <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-warehouse"></i> Inventory Setings</a></li>
+                <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-store"></i> Asset Setings</a></li>
+               <li ><a class="dropdown-item text-lightblue" runat="server" href="~/General/Customer"><i class="fas fa-people-arrows"></i> Customer</a></li>
+               <li ><a class="dropdown-item text-lightblue" runat="server"  href="~/General/Supplier"><i class="fas fa-people-carry"></i> Supplier</a></li>   
+                </ul>
+                </li>
+              <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-wrench"></i>&nbsp;Tools</a>
+  <ul class="dropdown-menu">      
+        <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-database"></i> Database Manager</a></li>
+        <li ><a class="dropdown-item text-lightblue" runat="server" href="~/general/tools/UserManagement"><i class="fas fa-users-cog"></i> User Manager</a></li>
+        <li ><a class="dropdown-item text-lightblue" href="#"><i class="far fa-id-card"></i> Card Manager</a></li>
+        <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Project"><i class="fa fa-tasks"></i> Project</a></li>
+       <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Project/task"><i class="fa fa-rocket"></i> Project Management</a></li>
+  </ul>
+              </li>
+              <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-question-circle"></i>&nbsp;Help</a>
+ <ul class="dropdown-menu">
+     <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-lightblue-circle"></i> About</a></li>
+     <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-book"></i> User Manual</a></li>
+     <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-certificate"></i> License</a></li>
+ </ul>
+              </li>
+             
+           </ul>
+            </li>
+       <li class="nav-item dropdown">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-cogs"></i>&nbsp;Sales</a>
+	    <ul class="dropdown-menu">                
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cogs"></i>&nbsp;Direct Sales</a>
+                     <ul class="dropdown-menu">
+                          <li ><a class="dropdown-item text-lightblue" runat="server" href="~/sales/pos"><i class="fas fa-laptop-house"></i> POS</a></li>
+                                            <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-laptop"></i> New Till</a></li>
+                                            <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-chart-bar"></i> Daily Sales</a></li>
+                                            <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-hand-holding"></i> POS Order</a></li>
+                                           
+                     </ul>
+                </li>
+
+             <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-file-alt"></i> Customer</a>
+                   <ul class="dropdown-menu">
+                         <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Sales/Quotation?q=1&"><i class="fas fa-file-alt"></i> Customer Quotation</a></li>
+                  <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Sales/CustomerOrder?q=1&pp=errertee&u=sss"><i class="fas fa-file-alt"></i> Customer Order</a></li>
+                       <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Sales/CustomerOrderManagement"><i class="fas fa-file-alt"></i> Order Management</a></li>
+                       <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-file-alt"></i> Customer Payment</a></li>
+
+                   </ul>
+                </li>
+
+            <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-file"></i> Supplier</a>
+                 <ul class="dropdown-menu">
+                         <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Sales/Quotation?q=0&"><i class="fas fa-file"></i> Supplier Quotation</a></li>
+                   <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-file"></i> Supplier Order</a></li>
+                       <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-file"></i> Supplier Invoice</a></li>
+                     <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-file"></i> Supplier Payment</a></li>
+
+                   </ul>
+                </li>
+            <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cogs"></i>&nbsp;Sales Management</a>
+
+                </li>
+
+
+	    </ul>
+	     </li>
+        <li class="nav-item dropdown">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" data-toggle="dropdown" href="#"><i class="fas fa-wrench"></i>&nbsp;Inventory</a>
+	    <ul class="dropdown-menu">                
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cogs"></i>&nbsp;Transaction</a>
+                     <ul class="dropdown-menu">
+                          <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Inventory/AddingStock"><i class="fas fa-laptop-house"></i> Adding Stock</a></li>
+                                            <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-laptop"></i> Issuing Stock</a></li>
+                                            <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-chart-bar"></i> Stock Transfer</a></li>
+                                            <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-hand-holding"></i> BOM</a></li>
+                                              <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-hand-holding"></i> Alternative Code</a></li>
+                                           
+                     </ul>
+                </li>
+
+             <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-file-alt"></i> View</a>
+                   <ul class="dropdown-menu">
+                         <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Sales/Quotation?q=1&"><i class="fas fa-file-alt"></i> Additions</a></li>
+                  <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Sales/CustomerOrder?q=1&pp=errertee&u=sss"><i class="fas fa-file-alt"></i> Issuings</a></li>
+                       <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-file-alt"></i> Stock Summary</a></li>
+                       <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-file-alt"></i> Stock Level</a></li>
+
+                   </ul>
+                </li>
+
+           
+
+
+	    </ul>
+	</li>
+        <li class="nav-item dropdown">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-cogs"></i>&nbsp;Accounts</a>
+	    <ul class="dropdown-menu">  
+             
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cogs"></i> Settings</a>
+                    <ul class="dropdown-menu">
+                          <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Accounts/AccountDefinition"><i class="fas fa-dumpster"></i> Account Definition</a></li>
+                          <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Document Signing Level</a></li>
+                          <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Budget Settings</a></li>
+                          <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Budget Management</a></li>
+                                           
+                     </ul>
+                </li>
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cubes"></i> Transaction</a>
+                    <ul class="dropdown-menu">
+                          <li ><a class="dropdown-item text-lightblue" runat="server" href="~/Accounts/JournalEntry"><i class="fas fa-dumpster"></i> Journal Entry</a></li>
+                          <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Fund Requsition</a></li>
+                        <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Requsition Management</a></li>
+                      <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Voucher Preparation</a></li>
+                         <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Voucher Managemt</a></li>
+                          <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-truck-monster"></i> Payment</a></li>                  
+                     </ul>
+                </li>                                                                
+	    </ul>
+	</li>
+     <li class="nav-item dropdown">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" href="#" data-toggle="dropdown"><i class="far fa-user"></i>&nbsp;Mining</a>
+	    <ul class="dropdown-menu">  
+             <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-lightblue-circle"></i> Dashboard</a></li>
+            
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cogs"></i> Settings</a>
+                    <ul class="dropdown-menu">
+                             <li ><a class="dropdown-item text-lightblue" runat="server" href="~/mine"><i class="fas fa-dumpster"></i> Mining Project</a></li>
+                          <li ><a class="dropdown-item text-lightblue" runat="server" href="~/mine/MinePitManagement"><i class="fas fa-dumpster"></i> Pit Management</a></li>
+                          <li ><a class="dropdown-item text-lightblue" runat="server" href="#"><i class="fas fa-dumpster"></i> Mining Plan</a></li>
+                        
+                        <li ><a class="dropdown-item text-lightblue"   runat="server" href="#"><i class="fas fa-campground"></i> Camp Management</a></li>
+                          <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-truck"></i> Dispatch</a></li>
+                          <li ><a class="dropdown-item text-lightblue" href="#"><i class="fas fa-gas-pump"></i> Fuel Management</a></li>
+                         
+                                           
+                     </ul>
+                </li>
+                <li class="dropdown-submenu"><a class="dropdown-item text-lightblue dropdown-toggle" href="#"><i class="fas fa-cubes"></i> Production</a> </li>                                                                
+	    </ul>
+	</li>
+             <li class="nav-item dropdown">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" href="#" data-toggle="dropdown"><i class="far fa-user"></i>&nbsp;Asset</a>
+	    <ul class="dropdown-menu">
+                     
+	    </ul>
+	</li>
+        
+         <li class="nav-item dropdown ">
+		<a class="btn btn-lightblue  text-white my-2 my-sm-0 dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-file"></i>&nbsp;Reports</a>
+	    
+	</li>
+        </ul>
+    </div>
+            
+            <div id="DisplayData" class="float-right text-white">                  
+            </div>
+        </nav>
+  
+        
+        <dx:ASPxPopupControl ID="frmCenter" runat="server" ClientInstanceName="frmCenterlightbluer"  PopupHorizontalAlign="WindowCenter" Modal="True" HeaderText="Business Center Information"
+        PopupVerticalAlign="WindowCenter" Width="400" Theme="MaterialCompact" BackColor="WhiteSmoke" AllowDragging="True" >
+        <ContentCollection>
+            <dx:PopupControlContentControl runat="server">
+            <div class="container-fluid">
+                
+                <div class="form-group">
+                    <label>Business Center</label>
+                    <input id="txtText1" class="form-control" readonly type="text" value="<%: Session["BusinessCenterName"] %>"  />
+                </div>
+                <div class="form-group">
+                    <label>Add Stock Location</label>
+                    <input id="txtText2" class="form-control" readonly type="text" value="<%: Session["AddingStockName"] %>" />
+                </div>
+                <div class="form-group">
+                    <label>Issuing Stock Location</label>
+                    <input id="txtText3" class="form-control" readonly type="text" value="<%: Session["IssuingStockName"] %>" />
+                </div>
+            </div>
+              
+                
+            </dx:PopupControlContentControl>
+        </ContentCollection>
+    </dx:ASPxPopupControl>
+
+
+        <div class="container-fluid " style="min-height:400px; ">
+            
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" >
+            </asp:ContentPlaceHolder>
+        
+              <br />
+        </div>
+        <div class="container-fluid " >
+                <hr />
+                <p class="text-lightblue">&copy; <%: DateTime.Now.Year %> - Biashara Premier <strong class="float-right "><a class="text-lightblue btn btn-link" href="javascript:CompanyProfile()"><%: Session["BusinessCenterName"]%></a></strong></p>
+            </div>
+        <asp:ScriptManager runat="server">
+                <Scripts>
+                   
+                   
+                    <asp:ScriptReference Path="~/lib/jquery/dist/jquery.min.js" />
+                    <asp:ScriptReference Path="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" />
+                   
+                </Scripts>
+            </asp:ScriptManager>
+
+  <asp:ContentPlaceHolder ID="ScriptPlace" runat="server">
+            </asp:ContentPlaceHolder>
+
+        <script type="text/javascript">
+        $('.dropdown-menu a.dropdown-toggle').on('mouseenter click', function(e) {
+    if (!$(this).next().hasClass('show')) {
+        $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
+    }
+    var $subMenu = $(this).next(".dropdown-menu");
+    $subMenu.toggleClass('show');
+    $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
+        $('.dropdown-submenu .show').removeClass("show");
+    });
+    return false;
+});
+
+            function CompanyProfile() {
+                 frmCenterlightbluer.Show();
+            }
+    </script>
+    </form>
+</body>
+</html>

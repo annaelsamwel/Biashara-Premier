@@ -1,0 +1,172 @@
+﻿<%@ Page Title="Task" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Task.aspx.cs" Inherits="Biashara_Premier.Project.Task" %>
+
+<%@ Register Assembly="DevExpress.Web.ASPxTreeList.v19.1, Version=19.1.12.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web.ASPxGantt" TagPrefix="dx" %>
+<%@ Register Assembly="DevExpress.Web.v19.1, Version=19.1.12.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web" TagPrefix="dx" %>
+
+
+<asp:Content ID="Content1" ContentPlaceHolderID="Headers" runat="server">
+   
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+    <h5>Task</h5>
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Project</label>
+                <dx:ASPxComboBox ID="cmbProject" ClientInstanceName="cmbProject" Theme="MaterialCompact" Width="100%" runat="server" DataSourceID="ProjectDataSource" TextField="ProjectName" ValueField="ID">
+                    <ClientSideEvents ValueChanged="function(s, e) {
+ReloadData(cmbProject.GetValue())	
+}" />
+                </dx:ASPxComboBox>
+                <asp:ObjectDataSource ID="ProjectDataSource" runat="server" SelectMethod="GetProjects" TypeName="Biashara_Premier.Services.Project.ProjectService"></asp:ObjectDataSource>
+            </div>
+        </div>
+    </div>
+    
+   
+    <dx:ASPxGantt ID="ASPxGantt1" ClientInstanceName="clientGantt" runat="server" EnableViewState="False" Height="700px"  Width="100%" TasksDataSourceID="GanttDataSource" AutoGenerateColumns="False" Theme="Metropolis">
+      
+        <Columns>
+          
+            <dx:GanttColumn FieldName="TaskName" Caption="Title" Width="360" />
+            <dx:GanttColumn FieldName="StartDate" Caption="Start Date" Width="100" DisplayFormat="dd MMM yyyy" />
+            <dx:GanttColumn FieldName="EndDate" Caption="End Date" Width="100" DisplayFormat="dd MMM yyyy" />
+          
+        </Columns>
+        <Mappings>
+              <Task ID="TaskID" ParentID="ParentID" Title="TaskName" Start="StartDate" End="EndDate" Progress="Progress" />
+        </Mappings>
+        <SettingsGanttView ShowResources="False" />
+    </dx:ASPxGantt>
+
+    <asp:ObjectDataSource ID="GanttDataSource" runat="server" SelectMethod="GetTasks" TypeName="Biashara_Premier.Services.Project.ProjectService">
+        <SelectParameters>
+            <asp:SessionParameter DefaultValue="0" Name="ProjectID" SessionField="ProjectID" Type="Int32" />
+        </SelectParameters>
+    </asp:ObjectDataSource>
+    
+      
+    <dx:ASPxPopupControl ID="ASPxPopupControl2" runat="server" ClientInstanceName="frmSubTasks" MinHeight="200"  PopupHorizontalAlign="WindowCenter" Modal="True" HeaderText="Sub Tasks"
+        PopupVerticalAlign="WindowCenter" Width="750" Theme="MaterialCompact" BackColor="White" AllowDragging="True" CloseAction="CloseButton" ShowMaximizeButton="True"   >
+        <ContentCollection>
+           
+            <dx:PopupControlContentControl runat="server">
+
+                <dx:ASPxGridView ID="grdSubTask" runat="server" ClientInstanceName="grdSubTask" AutoGenerateColumns="False" DataSourceID="TasksDataSource" EnableTheming="True" Theme="MaterialCompact" Width="100%" OnCustomCallback="grdSubTask_CustomCallback">
+                    <SettingsEditing Mode="PopupEditForm">
+                    </SettingsEditing>
+                    <SettingsPopup>
+                        <EditForm HorizontalAlign="WindowCenter" Modal="True" VerticalAlign="WindowCenter" Width="600px">
+                        </EditForm>
+                    </SettingsPopup>
+                    <EditFormLayoutProperties>
+                        <Items>
+                            <dx:GridViewColumnLayoutItem ColSpan="1" ColumnName="Task Name">
+                            </dx:GridViewColumnLayoutItem>
+                            <dx:GridViewColumnLayoutItem ColSpan="1" ColumnName="Start Date">
+                            </dx:GridViewColumnLayoutItem>
+                            <dx:GridViewColumnLayoutItem ColSpan="1" ColumnName="End Date">
+                            </dx:GridViewColumnLayoutItem>
+                            <dx:GridViewColumnLayoutItem ColSpan="1" ColumnName="Progress">
+                            </dx:GridViewColumnLayoutItem>
+                            <dx:GridViewColumnLayoutItem ColSpan="1" ColumnName="Duration">
+                            </dx:GridViewColumnLayoutItem>
+                            <dx:EditModeCommandLayoutItem ColSpan="1">
+                            </dx:EditModeCommandLayoutItem>
+                        </Items>
+                    </EditFormLayoutProperties>
+                    <Columns>
+                        <dx:GridViewCommandColumn ShowEditButton="True" ShowInCustomizationForm="True" ShowNewButtonInHeader="True" VisibleIndex="8">
+                        </dx:GridViewCommandColumn>
+                        <dx:GridViewDataTextColumn FieldName="ID" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" Visible="False" VisibleIndex="0">
+                        </dx:GridViewDataTextColumn>
+                        <dx:GridViewDataTextColumn FieldName="AttrID" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" Visible="False" VisibleIndex="1">
+                        </dx:GridViewDataTextColumn>
+                        <dx:GridViewDataTextColumn Caption="Task Name" FieldName="Subject" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" VisibleIndex="2">
+                        </dx:GridViewDataTextColumn>
+                        <dx:GridViewDataDateColumn FieldName="StartDate" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" VisibleIndex="3">
+                            <PropertiesDateEdit DisplayFormatString="dd MMMM yyyy" EditFormat="Custom" EditFormatString="dd MMMM yyyy">
+                            </PropertiesDateEdit>
+                        </dx:GridViewDataDateColumn>
+                        <dx:GridViewDataDateColumn FieldName="EndDate" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" VisibleIndex="4">
+                            <PropertiesDateEdit DisplayFormatString="dd MMMM yyyy" EditFormat="Custom" EditFormatString="dd MMMM yyyy">
+                            </PropertiesDateEdit>
+                        </dx:GridViewDataDateColumn>
+                        <dx:GridViewDataTextColumn FieldName="ProjectID" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" Visible="False" VisibleIndex="6">
+                        </dx:GridViewDataTextColumn>
+                        <dx:GridViewDataTextColumn FieldName="Duration" LoadReadOnlyValueFromDataModel="True" ReadOnly="True" ShowInCustomizationForm="True" VisibleIndex="7">
+                        </dx:GridViewDataTextColumn>
+                        <dx:GridViewDataComboBoxColumn FieldName="Progress" LoadReadOnlyValueFromDataModel="True" ShowInCustomizationForm="True" VisibleIndex="5">
+                            <PropertiesComboBox DataSourceID="TasksProgressDataSource" TextField="Percentage" ValueField="Percentage">
+                            </PropertiesComboBox>
+                        </dx:GridViewDataComboBoxColumn>
+                    </Columns>
+                </dx:ASPxGridView>
+               
+              
+
+                <asp:ObjectDataSource ID="TasksDataSource" runat="server" DataObjectTypeName="Biashara_Premier.Services.Project.ProjectService+TaskModel" InsertMethod="SaveTask" SelectMethod="GetTaskByProject" TypeName="Biashara_Premier.Services.Project.ProjectService" UpdateMethod="SaveTask">
+                    <SelectParameters>
+                        <asp:SessionParameter DefaultValue="0" Name="ID" SessionField="ProjectID" Type="Int32" />
+                        <asp:SessionParameter DefaultValue="0" Name="AttrID" SessionField="AttrID" Type="Int32" />
+                    </SelectParameters>
+                </asp:ObjectDataSource>
+                <asp:ObjectDataSource ID="TasksProgressDataSource" runat="server" SelectMethod="GetTaskProgresses" TypeName="Biashara_Premier.Services.Project.ProjectService"></asp:ObjectDataSource>
+               
+              
+
+            </dx:PopupControlContentControl>
+
+        </ContentCollection>
+
+    </dx:ASPxPopupControl>
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="ScriptPlace" runat="server">
+    <script>
+        function Open(s) {
+            console.dir(s.item)
+            s.contextMenuItems = [];
+            var objM = {
+            headerText: "View Task",
+        eventHandler: test,
+        isDefault: true,
+        disable: false,
+        menuId: "Vwtsk",
+        parentMenuId: null
+            }
+
+            var objM2 = {
+            headerText: "Add Sub Task",
+        eventHandler: test,
+        isDefault: true,
+        disable: false,
+        menuId: "Vwtsk1",
+        parentMenuId: null
+            }
+            s.contextMenuItems.push(objM)
+             s.contextMenuItems.push(objM2)
+          
+        }
+        function test(s) {
+            alert("hi")
+        }
+        function ReloadData(id) {
+            pnlUpdate.PerformCallback(id);
+            <%-- var s = "<%: TreeGrid.ClientID%>"
+
+            __doPostBack(s, id.toString());--%>
+        }
+        function RecordDoubleClicked(s) {
+            if (s.data.level == 0) {
+                console.dir(s.data.TaskID)
+                grdSubTask.PerformCallback(s.data.TaskID)
+                frmSubTasks.Show();
+                
+            }
+        }
+        function TreeGrid_Load(s) {
+            console.dir(s);
+        }
+    </script>
+
+</asp:Content>

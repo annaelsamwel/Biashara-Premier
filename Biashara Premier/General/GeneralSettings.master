@@ -1,0 +1,66 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="GeneralSettings.master.cs" Inherits="Biashara_Premier.General.GeneralSettinds" %>
+
+<%@ Register Assembly="DevExpress.Web.v19.1, Version=19.1.13.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web" TagPrefix="dx" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <h5><a href="~/General" runat="server">General Settings</a> <asp:ContentPlaceHolder ID="GeneralTitle" runat="server">
+            </asp:ContentPlaceHolder></h5>
+
+    <div class="row">
+        <div class="col-sm-2">
+           
+           
+               <dx:ASPxNavBar ID="ASPxNavBar1" runat="server" Theme="MaterialCompact" Width="100%">
+                    <Groups>
+                        <dx:NavBarGroup Text="Settings">
+                <Items>
+                   
+                    <dx:NavBarItem Text="Currency"  NavigateUrl="~/General/Currency">
+                        <Image IconID="iconbuilder_business_money_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                     <dx:NavBarItem Text="Tax"  NavigateUrl="~/General/Tax">
+                        <Image IconID="iconbuilder_business_cash_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Article"  NavigateUrl="~/General/Article.aspx">
+                        <Image IconID="scheduling_open_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Attribute"  NavigateUrl="~/General/Attribute">
+                        <Image IconID="iconbuilder_business_report_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Company"  NavigateUrl="~/General/Company">
+                        <Image IconID="iconbuilder_business_bank_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="People"  NavigateUrl="~/General/People">
+                        <Image IconID="businessobjects_bo_employee_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Delivery Period"  NavigateUrl="~/General/DeliveryPeriod">
+                        <Image IconID="scheduling_timezones_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Business Center"  NavigateUrl="~/General/BusinessCenter">
+                        <Image IconID="iconbuilder_actions_home_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Project"  NavigateUrl="~/General/Project">
+                        <Image IconID="businessobjects_bo_order_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                      <dx:NavBarItem Text="Alternative Code"  NavigateUrl="~/General/Alternativecode">
+                        <Image IconID="reports_barcodeshowtext_svg_16x16"></Image>
+                    </dx:NavBarItem>
+                    <dx:NavBarItem Text="Machinery" NavigateUrl="~/General/Machinery">
+                        <Image IconID="maps_transit_16x16">
+                        </Image>
+                    </dx:NavBarItem>
+                </Items>
+            </dx:NavBarGroup>
+                    </Groups>
+                </dx:ASPxNavBar>
+        </div>
+       
+        <div class="col-sm-10">
+            <asp:ContentPlaceHolder ID="GeneralContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </div>
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="ScriptPlace" runat="server">
+     <asp:ContentPlaceHolder ID="ScriptPlace" runat="server">
+            </asp:ContentPlaceHolder>
+</asp:Content>

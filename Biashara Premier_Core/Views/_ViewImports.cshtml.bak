@@ -1,0 +1,3 @@
+﻿@using BMP
+@using BMP.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
